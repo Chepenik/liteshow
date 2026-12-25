@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Cinzel, Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const cinzel = Cinzel({
@@ -18,13 +19,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://liteshow.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'liteshow — Sacred Geometry Audio Visualizer',
+    default: 'liteshow | Free Online Music Visualizer',
     template: '%s | liteshow',
   },
   description:
-    'Turn any song into a living light show. Drop a track or search 600K+ free Creative Commons songs — watch Flower of Life patterns, lasers, particles, and custom shaders react to your music in real time.',
+    'Free music visualizer in your browser. Drop in a song or search Creative Commons tracks and watch sacred geometry, lasers and particles react live.',
   keywords: [
     'audio visualizer',
     'music visualizer',
@@ -45,6 +46,7 @@ export const metadata: Metadata = {
   creator: 'Binmucker',
   openGraph: {
     type: 'website',
+    url: '/',
     siteName: 'liteshow',
     title: 'liteshow — Sacred Geometry Audio Visualizer',
     description:
@@ -58,6 +60,7 @@ export const metadata: Metadata = {
       'Turn any song into a living light show. Flower of Life, lasers, particles & shaders react to your music. 600K+ free tracks.',
     creator: '@ConorChepenik',
   },
+  alternates: { canonical: '/' },
   robots: {
     index: true,
     follow: true,
@@ -78,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: 'liteshow',
     description:
       'Turn any song into a living light show. Sacred geometry audio visualizer with Flower of Life patterns, lasers, particles, and custom shaders reacting to music in real time.',
-    url: 'https://liteshow.vercel.app',
+    url: SITE_URL,
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

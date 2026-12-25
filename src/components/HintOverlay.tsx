@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { FEATURED_TRACKS, JAMENDO_MIN_QUERY_LENGTH, JAMENDO_SEARCH_LIMIT } from '@/lib/constants';
 
@@ -186,6 +187,7 @@ export default function HintOverlay({ visible, loading, onFileLoad, onStreamLoad
         <div id="jamendo-attr">
           Powered by <a href="https://www.jamendo.com" target="_blank" rel="noopener">Jamendo</a> &middot; Creative Commons
         </div>
+        <Link id="legal-link" href="/privacy">Privacy and terms &middot; contains flashing lights</Link>
       </div>
 
       <div id="loading" className={loading ? 'active' : ''}>
